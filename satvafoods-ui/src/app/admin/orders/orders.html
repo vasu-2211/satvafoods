@@ -1,0 +1,98 @@
+<h2 class="title">Manage Orders 📦</h2>
+
+<!-- 🔍 FILTER DROPDOWN -->
+<select [(ngModel)]="selectedStatus" (change)="filterOrders()" class="filter-box">
+  <option value="">All Orders</option>
+  <option value="PLACED">PLACED</option>
+  <option value="SHIPPED">SHIPPED</option>
+  <option value="DELIVERED">DELIVERED</option>
+  <option value="CANCELLED">CANCELLED</option>
+</select>
+
+<div class="table-container">
+
+  <table class="order-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Total Price</th>
+        <th>Status</th>
+        <th>Update</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <!-- ✅ PAGINATION APPLIED -->
+      <tr *ngFor="let o of getPaginatedOrders()">
+        <td>{{o.id}}</td>
+        <td>{{o.userId}}</td>
+        <td>₹{{o.totalPrice}}</td>
+
+        <!-- ✅ STATUS -->
+        <td>
+          <span 
+            [ngClass]="{
+              'placed': o.status === 'PLACED',
+              'shipped': o.status === 'SHIPPED',
+              'delivered': o.status === 'DELIVERED',
+              'cancelled': o.status === 'CANCELLED'
+            }">
+            {{o.status}}
+          </span>
+        </td>
+
+        <!-- ✅ UPDATE LOGIC -->
+        <td>
+
+          <!-- ❌ CANCELLED -->
+          <span *ngIf="o.status === 'CANCELLED'" class="cancel-text">
+            Cannot update ❌
+          </span>
+
+          <!-- ✅ NORMAL -->
+          <select 
+            *ngIf="o.status !== 'CANCELLED'" 
+            #statusSelect 
+            (change)="updateStatus(o.id, statusSelect.value)">
+
+            <option value="">Change</option>
+            <option value="PLACED">PLACED</option>
+            <option value="SHIPPED">SHIPPED</option>
+            <option value="DELIVERED">DELIVERED</option>
+
+          </select>
+
+        </td>
+      </tr>
+
+      <!-- 🔥 EMPTY MESSAGE -->
+      <tr *ngIf="filteredOrders.length === 0">
+        <td colspan="5" style="text-align:center; padding:15px;">
+          No orders found ❌
+        </td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+<!-- ✅ PAGINATION OUTSIDE TABLE -->
+<div class="pagination">
+
+  <button (click)="prevPage()" [disabled]="currentPage === 1">
+    ⬅ Prev
+  </button>
+
+  <span>Page {{currentPage}}</span>
+
+  <button 
+    (click)="nextPage()" 
+    [disabled]="currentPage * itemsPerPage >= filteredOrders.length">
+    Next ➡
+  </button>
+
+</div>

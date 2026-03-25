@@ -1,0 +1,33 @@
+<h2 class="title">Your Profile 👤</h2>
+
+<div class="profile-container">
+
+  <div class="profile-row">
+    <label>Name</label>
+    <input [(ngModel)]="user.name" [readonly]="!editMode">
+    <button (click)="enableEdit()">Edit</button>
+  </div>
+
+  <div class="profile-row">
+    <label>Email</label>
+    <input [(ngModel)]="user.email" [readonly]="!editMode">
+    <button (click)="enableEdit()">Edit</button>
+  </div>
+
+  <div class="profile-row">
+    <label>Phone</label>
+    <input [(ngModel)]="user.phone" [readonly]="!editMode">
+    <button (click)="enableEdit()">Edit</button>
+  </div>
+
+  <div class="profile-row">
+    <label>Address</label>
+    <input [(ngModel)]="user.address" [readonly]="!editMode">
+    <button (click)="enableEdit()">Edit</button>
+  </div>
+
+  <button class="save-btn" (click)="updateProfile()" *ngIf="editMode">
+    Save Changes
+  </button>
+
+</div>

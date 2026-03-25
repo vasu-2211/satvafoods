@@ -1,0 +1,89 @@
+.remove-btn{
+background-color:#e53935;
+color:white;
+border:none;
+padding:8px 14px;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+margin-top:5px;
+}
+
+.remove-btn:hover{
+background-color:#c62828;
+}
+.cart-item{
+border:1px solid #ddd;
+padding:15px;
+margin-bottom:15px;
+border-radius:8px;
+background:#fafafa;
+width:300px;
+}
+.order-btn{
+background:#2e7d32;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+margin-top:20px;
+}
+
+.order-btn:hover{
+background:#1b5e20;
+}
+.empty-cart{
+  font-size:18px;
+  color:#666;
+  margin-top:20px;
+}
+
+.order-btn{
+  margin-top:20px;
+  background:#2e7d32;
+  color:white;
+  padding:12px 20px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.order-btn:hover{
+  background:#1b5e20;
+}
+.total{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+color:#0b7a0b;
+}
+.qty-box{
+display:flex;
+align-items:center;
+gap:10px;
+margin:10px 0;
+}
+
+.qty-box button{
+width:30px;
+height:30px;
+border:none;
+background:#0b7a0b;
+color:white;
+font-size:18px;
+border-radius:4px;
+cursor:pointer;
+}
+
+.qty-box button:hover{
+background:#095f09;
+}
+
+.qty-box span{
+font-size:18px;
+font-weight:bold;
+}
+

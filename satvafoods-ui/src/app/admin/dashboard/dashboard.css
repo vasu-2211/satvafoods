@@ -1,0 +1,34 @@
+.title {
+  margin-bottom: 20px;
+}
+
+.card-container {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.card {
+  flex: 1;
+  background: #2c3e50;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.charts {
+  display: flex;
+  gap: 30px;
+}
+
+.chart-box {
+  width: 45%;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}

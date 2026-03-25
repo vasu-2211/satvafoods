@@ -1,0 +1,34 @@
+<nav class="navbar">
+
+  <div class="logo">🌿 Satva Foods</div>
+
+  <div class="nav-links">
+
+    <a routerLink="/products">Products</a>
+
+    <a routerLink="/cart">
+      Cart ({{cartCount}})
+    </a>
+
+    <a routerLink="/orders">Orders</a>
+
+    <!-- NOT LOGGED IN -->
+    <ng-container *ngIf="!username">
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    </ng-container>
+
+    <!-- LOGGED IN -->
+    <ng-container *ngIf="username">
+
+      <span class="welcome">Welcome {{username}}</span>
+
+      <a routerLink="/profile">Profile</a>
+
+      <a (click)="logout()">Logout</a>
+
+    </ng-container>
+
+  </div>
+
+</nav>

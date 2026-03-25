@@ -1,0 +1,80 @@
+<h2 class="title">Manage Products 🛒</h2>
+
+<!-- 🔥 FORM CARD -->
+<div class="form-card">
+
+  <div class="form-grid">
+    <input [(ngModel)]="product.name" placeholder="Product Name">
+    <input [(ngModel)]="product.category" placeholder="Category">
+    <input [(ngModel)]="product.price" type="number" placeholder="Price">
+    <input [(ngModel)]="product.description" placeholder="Description">
+    <input type="file" (change)="onFileSelected($event)">
+    <input [(ngModel)]="product.stock" type="number" placeholder="Stock">
+  </div>
+
+  <button class="save-btn" (click)="saveProduct()">
+    {{ isEdit ? 'Update Product ✏️' : 'Add Product ➕' }}
+  </button>
+
+</div>
+
+<hr>
+
+<!-- 🔥 TABLE -->
+<div class="table-container">
+
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <!-- ✅ PAGINATION APPLIED HERE -->
+      <tr *ngFor="let p of getPaginatedProducts()">
+        <td>{{p.id}}</td>
+        <td>{{p.name}}</td>
+        <td>{{p.category}}</td>
+        <td>₹{{p.price}}</td>
+        <td>{{p.stock}}</td>
+
+        <td class="action-btns">
+          <button class="edit-btn" (click)="editProduct(p)">Edit</button>
+          <button class="delete-btn" (click)="deleteProduct(p.id)">Delete</button>
+        </td>
+      </tr>
+
+      <!-- 🔥 EMPTY MESSAGE -->
+      <tr *ngIf="products.length === 0">
+        <td colspan="6" style="text-align:center; padding:15px;">
+          No products found ❌
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+</div>
+
+<!-- 🔥 PAGINATION CONTROLS -->
+<div class="pagination">
+
+  <button (click)="prevPage()" [disabled]="currentPage === 1">
+    ⬅ Prev
+  </button>
+
+  <span>Page {{currentPage}}</span>
+
+  <button 
+    (click)="nextPage()" 
+    [disabled]="currentPage * itemsPerPage >= products.length">
+    Next ➡
+  </button>
+
+</div>

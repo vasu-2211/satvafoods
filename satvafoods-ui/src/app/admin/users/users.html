@@ -1,0 +1,71 @@
+<h2 class="title">Manage Users 👥</h2>
+
+<!-- 🔍 SEARCH BAR -->
+<input
+  type="text"
+  placeholder="Search users..."
+  [(ngModel)]="searchText"
+  (input)="searchUsers()"
+  class="search-box"
+/>
+
+<div class="table-container">
+
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Role</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <!-- ✅ PAGINATION APPLIED -->
+      <tr *ngFor="let u of getPaginatedUsers()">
+        <td>{{u.id}}</td>
+        <td>{{u.name}}</td>
+        <td>{{u.email}}</td>
+        <td>{{u.phone}}</td>
+        <td>{{u.address}}</td>
+        <td>
+          <span [ngClass]="u.role === 'ADMIN' ? 'admin-badge' : 'user-badge'">
+            {{u.role}}
+          </span>
+        </td>
+        <td>
+          <button class="delete-btn" (click)="deleteUser(u.id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+
+      <!-- 🔥 EMPTY -->
+      <tr *ngIf="filteredUsers.length === 0">
+        <td colspan="7" style="text-align:center; padding:15px;">
+          No users found ❌
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- ✅ PAGINATION OUTSIDE TABLE -->
+<div class="pagination">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">
+    ⬅ Prev
+  </button>
+
+  <span>Page {{currentPage}}</span>
+
+  <button 
+    (click)="nextPage()" 
+    [disabled]="currentPage * itemsPerPage >= filteredUsers.length">
+    Next ➡
+  </button>
+</div>

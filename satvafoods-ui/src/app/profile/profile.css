@@ -1,0 +1,59 @@
+.title{
+margin-left:40px;
+}
+
+.profile-container{
+width:500px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.profile-row{
+display:flex;
+align-items:center;
+margin-bottom:20px;
+}
+
+.profile-row label{
+width:120px;
+font-weight:bold;
+}
+
+.profile-row input{
+flex:1;
+padding:8px;
+border:1px solid #ccc;
+border-radius:5px;
+margin-right:10px;
+}
+
+.profile-row button{
+background:#f39c12;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.profile-row button:hover{
+background:#e67e22;
+}
+
+.save-btn{
+width:100%;
+background:#2e7d32;
+color:white;
+border:none;
+padding:12px;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+.save-btn:hover{
+background:#1b5e20;
+}

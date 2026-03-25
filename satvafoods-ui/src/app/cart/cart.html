@@ -1,0 +1,55 @@
+<h2>Your Cart 🛒</h2>
+
+<div class="cart-item" *ngFor="let item of cartItems">
+
+  <div *ngIf="getProduct(item.productId) as product">
+
+    <img [src]="'assets/images/' + product.image_url" width="120">
+
+    <h3>{{product.name}}</h3>
+
+    <p>Price: ₹{{product.price}}</p>
+
+   <div class="qty-box">
+
+<button (click)="decrease(item)">-</button>
+
+<span>{{item.quantity}}</span>
+
+<button (click)="increase(item)">+</button>
+
+</div>
+
+
+    <p><b>Subtotal: ₹{{product.price * item.quantity}}</b></p>
+
+    <button class="remove-btn" (click)="removeItem(item.id)">
+      Remove
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- Show message if cart empty -->
+<p *ngIf="cartItems.length === 0">
+  Your cart is empty 🛒
+</p>
+
+
+<!-- Total Amount -->
+<h3 *ngIf="cartItems.length > 0">
+  Total Amount: ₹{{totalAmount}}
+</h3>
+
+
+<!-- Place order button -->
+<button 
+  class="order-btn" 
+  (click)="placeOrder()" 
+  *ngIf="cartItems.length > 0">
+
+  Place Order
+
+</button>
